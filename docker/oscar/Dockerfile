@@ -1,4 +1,5 @@
-FROM tomcat:9.0.102-jre21-temurin-jammy
+ARG JAVA_VERSION=21
+FROM tomcat:9.0.102-jre${JAVA_VERSION}-temurin-jammy
 
 # Set the locale
 RUN apt-get update && apt-get install -y locales curl iputils-ping

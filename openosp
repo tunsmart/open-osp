@@ -41,6 +41,13 @@ usage() {
                 - Run manual backups.
                     $0 backup -m
 
+        deploy - Full setup for a target build (stops, cleans, builds/pulls, bootstraps, starts)
+                Examples:
+                - Deploy Oscar 19:
+                    $0 deploy oscar19
+                - Deploy Open-O:
+                    $0 deploy open-o
+
         build - to build the oscar source WAR and docker image
 
         publish - to push to dockerhub
@@ -91,6 +98,9 @@ case "${COMMAND}" in
         ;;
     bootstrap)
         ./bin/openosp-bootstrap.sh $2 $3
+        ;;
+    deploy)
+        ./bin/openosp-deploy.sh $2
         ;;
     update)
         ./bin/openosp-update.sh $2 $3

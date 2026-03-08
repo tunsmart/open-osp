@@ -1,4 +1,5 @@
-FROM eclipse-temurin:21-jdk
+ARG JAVA_VERSION=21
+FROM eclipse-temurin:${JAVA_VERSION}-jdk
 
 # This container builds oscar, and runs mvn tests.
 # Install the mariadb-client so we can run tests.

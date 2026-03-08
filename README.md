@@ -5,21 +5,45 @@ This project was developed during the formation of the [Open OSP Service Coopera
 This repo is based on [scoophealth (UVIC)](https://github.com/scoophealth/oscar-latest-docker)'s fork of [Bell Eapen's](http://nuchange.ca) [Oscar in a Box](https://github.com/dermatologist/oscar-latest-docker).
 
 ## Quickstart
-  * Install Docker and docker compose 
+  * Install Docker and docker compose
   * `git clone https://github.com/open-osp/open-osp.git` (master is the stable branch to use)
   * `cd open-osp`
   * `./openosp setup`
-  * If building a custom Oscar branch not on DockerHub, do `openosp build oscar`
-  * `./openosp bootstrap` (required for fresh installs to create the database; skip only if importing an existing database)
-  * `./openosp start`
+  * Deploy either Open-O or Oscar 19 with a single command:
+
+**Open-O** (built from source, Java 21):
+```
+./openosp deploy open-o
+```
+
+**Oscar 19** (built from source, Java 8):
+```
+./openosp deploy oscar19
+```
+
   * Browse to OSCAR EMR on http://localhost:8080/oscar!
 
-  * Log in with the initial credentials. You will be prompted to change your password upon initial login.
-      - Username: oscardoc
-      - Password: mac2002
-      - 2nd Level Passcode: 1117
+The `deploy` command handles everything: configuring the environment, building the image from source, bootstrapping the database, and starting the services. You can switch between the two at any time by running deploy again.
 
-Note: for Oscar 19 (rather than OpenOscar) setup instructions, see [here](./OSCAR19.md).
+### Default Login Credentials
+
+| Build    | Username   | Password    | PIN    |
+|----------|------------|-------------|--------|
+| Open-O   | `openodoc` | `openo2025` | `2025` |
+| Oscar 19 | `oscardoc` | `mac2002`   | `1117` |
+
+### Customizing the Source Repos
+
+By default, deploy builds from the upstream repos. To use custom repos/branches, set these in `local.env` before deploying:
+```
+# Oscar 19 (defaults: stable from bitbucket)
+OSCAR19_TREEISH="main"
+OSCAR19_REPO="https://github.com/your-org/oscar.git"
+
+# Open-O (defaults: main from github)
+OPENO_TREEISH="main"
+OPENO_REPO="https://github.com/your-org/Open-O.git"
+```
 
 ## Purpose
 The goal of this repo is to provide a hosting-agnostic (Dockerized) toolkit for automated OSCAR EMR deployment. We want to centralize OSCAR configurations for modern DevOps tools and share [best practices](https://12factor.net/) for modern web application deployment for OSCAR. This may help potential service providers who need to automate deployments, OSCAR integrators/vendors/developers who need to do testing, and self-hosted users. ie)

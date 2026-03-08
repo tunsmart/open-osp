@@ -29,7 +29,10 @@ services:
     oscar:
       restart: 'always'
       image: openosp/open-osp:latest
-      build: docker/oscar
+      build:
+        context: docker/oscar
+        args:
+          JAVA_VERSION: ${JAVA_VERSION:-21}
       volumes:
         - ./volumes/oscar.properties:/root/oscar.properties
         - ./volumes/drugref2.properties:/root/drugref2.properties
@@ -43,7 +46,7 @@ services:
       environment:
         TZ: America/Vancouver
         CATALINA_OPTS: -Djava.awt.headless=true
-        JAVA_OPTS: -Dlog4j2.formatMsgNoLookups=true -XX:+UseG1GC -Xmx2G -Xms2G -Dorg.apache.el.parser.COERCE_TO_ZERO=true
+        JAVA_OPTS: ${OSCAR_JAVA_OPTS:--Dlog4j2.formatMsgNoLookups=true -XX:+UseG1GC -Xmx2G -Xms2G -Dorg.apache.el.parser.COERCE_TO_ZERO=true}
       deploy:
         resources:
           limits:

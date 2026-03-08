@@ -3,7 +3,10 @@ services:
 
     builder:
       image: openosp/builder
-      build: docker/builder
+      build:
+        context: docker/builder
+        args:
+          JAVA_VERSION: ${JAVA_VERSION:-21}
       volumes:
         - .:/code
         - $HOME/.m2:/root/.m2
