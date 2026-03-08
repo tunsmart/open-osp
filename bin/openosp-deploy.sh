@@ -98,18 +98,14 @@ echo "============================================"
 case "$TARGET" in
     oscar19)
         echo "  Oscar 19 is ready!"
-        echo "  URL:      http://localhost:8080/oscar"
-        echo "  Username: oscardoc"
-        echo "  Password: mac2002"
-        echo "  PIN:      1117"
         ;;
     open-o)
         echo "  Open-O is ready!"
-        echo "  URL:      http://localhost:8080/oscar"
-        echo "  Username: openodoc"
-        echo "  Password: openo2025"
-        echo "  PIN:      2025"
         ;;
 esac
+echo "  URL:      http://localhost:8080/oscar"
+echo "  Username: oscardoc"
+echo "  Password: oscar2025"
+echo "  PIN:      2025"
 echo "============================================"
 echo ""

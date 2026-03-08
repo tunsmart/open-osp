@@ -59,10 +59,26 @@ WHERE p.name='OSCAR' AND r.name='doctor'
 AND NOT EXISTS (SELECT 1 FROM program_provider pp WHERE pp.programId=p.id AND pp.providerNo='999998');
 "
 
-# Disable forced password reset and extend expiry for all initial users
-# The Security.java model defaults forcePasswordReset to true when the DB value is NULL
-echo "Disabling forced password reset for default users..."
-docker compose exec db mysql --user=root --password="${MYSQL_ROOT_PASSWORD:-liyi}" oscar -e "UPDATE security SET forcePasswordReset=0, passwordUpdateDate=NOW(), date_ExpireDate=DATE_ADD(CURDATE(), INTERVAL 360 MONTH), b_ExpireSet=1;"
+# Set unified credentials for the default user (provider_no 999998)
+# Both Oscar 19 and Open-O create different default users, so we normalize to one set:
+#   username: oscardoc  |  password: oscar2025  |  pin: 2025
+echo "Setting unified default credentials..."
+BCRYPT_HASH='{bcrypt}$2b$10$LXpTF.WW1NmGdfxP244iS.p.8PY4IWkF6Ac0YflMSzEGYpPV3CoTi'
+docker compose exec db mysql --user=root --password="${MYSQL_ROOT_PASSWORD:-liyi}" oscar -e "
+UPDATE security SET
+  user_name='oscardoc',
+  password='${BCRYPT_HASH}',
+  pin='2025',
+  forcePasswordReset=0,
+  passwordUpdateDate=NOW(),
+  date_ExpireDate=DATE_ADD(CURDATE(), INTERVAL 360 MONTH),
+  b_ExpireSet=1
+WHERE provider_no='999998';
+UPDATE provider SET
+  last_name='oscardoc',
+  first_name='doctor'
+WHERE provider_no='999998';
+"
 
 ./bin/setup-faxws.sh
 

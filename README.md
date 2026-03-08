@@ -27,10 +27,11 @@ The `deploy` command handles everything: configuring the environment, building t
 
 ### Default Login Credentials
 
-| Build    | Username   | Password    | PIN    |
-|----------|------------|-------------|--------|
-| Open-O   | `openodoc` | `openo2025` | `2025` |
-| Oscar 19 | `oscardoc` | `mac2002`   | `1117` |
+Both builds use the same unified credentials:
+
+  - Username: `oscardoc`
+  - Password: `oscar2025`
+  - PIN: `2025`
 
 ### Customizing the Source Repos
 
